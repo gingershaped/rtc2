@@ -165,7 +165,7 @@ export function useIntiface() {
             try {
                 await client.connect(new ButtplugBrowserWebsocketClientConnector(url));
                 await client.startScanning();
-            } catch (e) {
+            } catch(e) {
                 console.warn(`Failed to connect to ${url}!`, e);
                 setConnectionState({ state: "disconnected", error: "Connection failed!" });
                 return;
@@ -182,8 +182,8 @@ export function useIntiface() {
             setConnectionState({ state: "disconnected", error: null });
             try {
                 await client.disconnect();
-            } catch (e) {
-                console.warn("An error occured while disconnecting!", e);
+            } catch(e) {
+                console.warn("An error occurred while disconnecting!", e);
             }
         }
     }, [client, connectionState, deviceAdded, dispatchDevices]);

@@ -10,20 +10,17 @@ import { CopyButton } from "./CopyButton";
 enableMapSet();
 
 export default function Index() {
-    const [showDisconnectedAlert, setShowDisconnectedAlert] = useState(false);
+    const [peerDisconnected, setPeerDisconnected] = useState(false);
     const { connectionState: intifaceConnectionState, connect, devices: localDevices, dispatchDevices } = useIntiface();
     const { connectionState: peerConnectionState, remoteDevices, dispatchRemoteDevices, retryConnection } = usePeer(
-        localDevices, dispatchDevices, globalThis?.window?.location?.hash?.length ? window.location.hash.substring(1) : null, () => setShowDisconnectedAlert(true),
+        localDevices, dispatchDevices, typeof window !== "undefined" && window.location.hash.length > 1 ? window.location.hash.substring(1) : null, () => setPeerDisconnected(true),
     );
+    const showDisconnectedAlert = peerDisconnected && remoteDevices === null;
     const peerUrl = peerConnectionState.state == "connected" ? new URL(window.location.toString()) : null;
     if (peerUrl != null) {
         peerUrl.hash = peerConnectionState.state == "connected" ? peerConnectionState.id : "";
     }
     const [intifaceUrl, setIntifaceUrl] = useState("ws://localhost:12345");
-
-    if (remoteDevices != null && showDisconnectedAlert) {
-        setShowDisconnectedAlert(false);
-    }
 
     return <div className="container-lg">
         <div className="row gy-4">
@@ -92,7 +89,7 @@ export default function Index() {
                 <div className="position-relative">
                     {showDisconnectedAlert && <div className="alert alert-warning alert-dismissible" role="alert">
                         <span>Peer has disconnected.</span>
-                        <button type="button" className="btn-close" aria-label="Close" onClick={() => setShowDisconnectedAlert(false)}></button>
+                        <button type="button" className="btn-close" aria-label="Close" onClick={() => setPeerDisconnected(false)}></button>
                     </div>}
                     {peerConnectionState.state == "errored" && <div className="alert alert-danger d-flex align-items-baseline" role="alert">
                         <span>{peerConnectionState.message} (<code>{peerConnectionState.error}</code>)</span>

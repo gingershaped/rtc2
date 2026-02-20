@@ -8,7 +8,7 @@ type LocalDeviceCardProps = {
 };
 
 export function DeviceCard({ device, setVibration, setControllable }: LocalDeviceCardProps) {
-    const hasDisplayName = device.displayName !== undefined && device.displayName != "";
+    const hasDisplayName = device.displayName !== undefined && device.displayName !== "";
 
     return <div className="card mb-2">
         <div className="card-body">

@@ -26,7 +26,7 @@ export function CopyButton({ className, title, generate }: CopyButtonProps) {
 
     return (
         <button
-            className={(className ?? "") + ` btn btn-${VARIANTS[state]}`}
+            className={[className, `btn btn-${VARIANTS[state]}`].filter(Boolean).join(" ")}
             title={TITLES[state]}
             onClick={async() => {
                 if (state == "copy") {
@@ -44,7 +44,7 @@ export function CopyButton({ className, title, generate }: CopyButtonProps) {
                     try {
                         await navigator.clipboard.writeText(generate());
                         setState("copied");
-                    } catch (e) {
+                    } catch(e) {
                         setState("failed");
                         console.error("Failed to copy", e);
                     } finally {
