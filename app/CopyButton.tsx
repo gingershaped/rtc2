@@ -44,7 +44,7 @@ export function CopyButton({ className, title, generate }: CopyButtonProps) {
                     try {
                         await navigator.clipboard.writeText(generate());
                         setState("copied");
-                    } catch (e) {
+                    } catch(e) {
                         setState("failed");
                         console.error("Failed to copy", e);
                     } finally {
