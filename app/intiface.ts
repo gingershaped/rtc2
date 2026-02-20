@@ -183,7 +183,7 @@ export function useIntiface() {
             try {
                 await client.disconnect();
             } catch (e) {
-                console.warn("An error occured while disconnecting!", e);
+                console.warn("An error occurred while disconnecting!", e);
             }
         }
     }, [client, connectionState, deviceAdded, dispatchDevices]);

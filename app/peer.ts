@@ -42,7 +42,7 @@ export function usePeer(
         });
         connection.on("close", () => {
             console.log("Data channel closed");
-            peer.destroy();
+            peer.disconnect();
         });
         connection.on("data", (data) => {
             const message = messageSchema.parse(data);

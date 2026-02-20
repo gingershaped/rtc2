@@ -26,7 +26,7 @@ export function CopyButton({ className, title, generate }: CopyButtonProps) {
 
     return (
         <button
-            className={(className ?? "") + ` btn btn-${VARIANTS[state]}`}
+            className={[className, `btn btn-${VARIANTS[state]}`].filter(Boolean).join(" ")}
             title={TITLES[state]}
             onClick={async() => {
                 if (state == "copy") {

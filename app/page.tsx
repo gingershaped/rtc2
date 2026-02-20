@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useIntiface } from "./intiface";
 import { DeviceCard } from "./device-card";
 import { enableMapSet } from "immer";
@@ -13,7 +13,7 @@ export default function Index() {
     const [showDisconnectedAlert, setShowDisconnectedAlert] = useState(false);
     const { connectionState: intifaceConnectionState, connect, devices: localDevices, dispatchDevices } = useIntiface();
     const { connectionState: peerConnectionState, remoteDevices, dispatchRemoteDevices, retryConnection } = usePeer(
-        localDevices, dispatchDevices, globalThis?.window?.location?.hash?.length ? window.location.hash.substring(1) : null, () => setShowDisconnectedAlert(true),
+        localDevices, dispatchDevices, typeof window !== "undefined" && window.location.hash.length > 1 ? window.location.hash.substring(1) : null, () => setShowDisconnectedAlert(true),
     );
     const peerUrl = peerConnectionState.state == "connected" ? new URL(window.location.toString()) : null;
     if (peerUrl != null) {
@@ -21,9 +21,9 @@ export default function Index() {
     }
     const [intifaceUrl, setIntifaceUrl] = useState("ws://localhost:12345");
 
-    if (remoteDevices != null && showDisconnectedAlert) {
-        setShowDisconnectedAlert(false);
-    }
+    useEffect(() => {
+        if (remoteDevices != null) setShowDisconnectedAlert(false);
+    }, [remoteDevices]);
 
     return <div className="container-lg">
         <div className="row gy-4">
