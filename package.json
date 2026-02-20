@@ -9,7 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@stylistic/eslint-plugin-jsx": "^2.10.1",
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",
     "buttplug": "^3.2.2",
@@ -18,12 +17,12 @@
     "peerjs": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "swr": "^2.2.5",
     "use-immer": "^0.10.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^2.10.1",
+    "@stylistic/eslint-plugin-jsx": "^2.10.1",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
