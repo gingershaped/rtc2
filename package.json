@@ -12,12 +12,12 @@
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",
     "buttplug": "^3.2.2",
-    "immer": "^10.1.1",
+    "immer": "^11.1.4",
     "next": "15.0.2",
     "peerjs": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "use-immer": "^0.10.0",
+    "use-immer": "^0.11.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
